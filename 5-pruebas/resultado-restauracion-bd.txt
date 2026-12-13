@@ -1,0 +1,8 @@
+SLE EDUcaT · V53 (6c66a52235ed) · Restauración de los scripts de 4-base-de-datos en PostgreSQL 16 vacío · 13/12/2026
+
+psql -f 01-esquema.sql            -> sin errores
+psql -f 02-datos-iniciales.sql    -> sin errores
+psql -f 03-esquema-avisos.sql     -> sin errores (base aparte)
+
+Comprobaciones tras la carga:
+tablas=50 vistas=6 claves ajenas=61 alumnos=422 matriculas=422 cuentas=8 migraciones=12 matriculas sin alumno=0

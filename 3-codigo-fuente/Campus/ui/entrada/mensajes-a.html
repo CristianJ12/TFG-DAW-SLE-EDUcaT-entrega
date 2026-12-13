@@ -1,0 +1,63 @@
+<div class="pag">
+<header class="top"><a class="marca" href="#home"><svg role="img" aria-label="EDUcaT" width="36" height="36" viewBox="0 0 128 128"><defs><mask id="cm" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect width="128" height="128" fill="#FFFFFF"/><rect x="24" y="42" width="80" height="22" rx="1.5" fill="#000000"/><rect x="53" y="42" width="22" height="88" fill="#000000"/></mask></defs><g mask="url(#cm)"><path fill="#2456A6" d="M 0,0 H 36 A 28,28 0 0 1 64,28 V 64 H 28 A 28,28 0 0 1 0,36 Z"/><path fill="#6740A6" d="M 128,0 H 92 A 28,28 0 0 0 64,28 V 64 H 100 A 28,28 0 0 0 128,36 Z"/><path fill="#276C50" d="M 0,128 V 92 A 28,28 0 0 1 28,64 H 64 V 100 A 28,28 0 0 1 36,128 Z"/><path fill="#94501D" d="M 128,128 V 92 A 28,28 0 0 0 100,64 H 64 V 100 A 28,28 0 0 0 92,128 Z"/></g></svg>EDUcaT</a>
+<nav class="nav" aria-label="Principal">
+<template data-list="nav" data-item="link"><a href="{{ link.url }}" data-jump="{{ link.jump }}">{{ link.text }}</a></template></nav>
+<div class="user">
+<button type="button" class="campana {{ msgCls }}" aria-label="Mensajes" aria-expanded="{{ msgOpen }}" data-mail="toggleMsg"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>
+<template data-if="hayM"><span class="cont">{{ nM }}</span></template></button><button type="button" class="campana {{ campCls }}" aria-label="Avisos" aria-expanded="{{ avisosOpen }}" data-mail="toggleAvisos"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg>
+<template data-if="hayNuevos"><span class="cont ca">{{ nNuevos }}</span></template></button>
+<a class="mi-perfil" href="#profile" title="Mi perfil"><span class="av" aria-hidden="true">{{ iniciales }}</span><span><b>{{ nombre }}</b><br><span class="eye">{{ rol }}</span></span></a>
+<a class="salir" href="#home" data-action="logout"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M15 8l4 4-4 4M19 12H9"/></svg>Salir</a></div>
+
+<template data-if="avisosOpen"><div class="panel" role="dialog" aria-label="Avisos">
+<div class="ph2"><h2 >Avisos</h2><button type="button" class="enl" data-mail="leerAvisos">Marcar como leídos</button></div>
+<ul>
+<template data-list="avisos" data-item="a"><li class="{{ a.cls }}"><span class="pt pa"></span><span class="ph">{{ a.hora }}</span><span class="tx">{{ a.texto }}</span></li></template></ul>
+<p class="eye">Avisos internos de EDUcaT. No se envía correo.</p>
+<button type="button" class="sec sm" data-mail="sinPantalla">Ver todos los avisos</button>
+</div></template>
+
+<template data-if="msgOpen"><div class="panel" role="dialog" aria-label="Mensajes" data-mail-panel>
+<div class="ph2"><h2 >Mensajes</h2><button type="button" class="enl" data-mail="leerMensajes">Marcar como leídos</button></div>
+<ul class="msgs">
+<template data-list="mensajes" data-item="m"><li class="{{ m.cls }}"><span class="pt"></span><div><div class="mh"><b>{{ m.de }}</b><span class="ph">{{ m.hora }}</span></div><p class="mt">{{ m.texto }}</p></div></li></template></ul>
+<button type="button" class="sec sm" data-mail="verMensajes">Ver todos los mensajes</button></div></template></header>
+<main id="contenido" tabindex="-1" class="main">
+<template data-if="error"><p role="alert">{{ error }} <button class="enl" data-action="messages-refresh">Actualizar</button></p></template><div class="m-cab"><div><p class="miga"><a href="#home">{{ inicio }}</a><span aria-hidden="true">›</span><span>Mensajes</span></p><h1>Mensajes<span class="badge {{ nBadgeCls }}" role="status">{{ nBadgeTxt }}</span></h1><p class="eye m-roles">{{ puedeTxt }}</p></div>
+<div class="m-btns"><template data-if="comunica"><button type="button" class="sec sm" data-mail="nuevoCom">Nuevo comunicado</button></template>
+<button type="button" class="pri sm" data-mail="nuevaConv"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>Nueva conversación</button></div></div><div class="m-dos">
+<section class="card m-caja" aria-labelledby="cv-t"><div class="m-lh"><h2 id="cv-t">Bandeja</h2><div class="m-fil" role="group" aria-label="Filtrar conversaciones"><button type="button" class="m-f {{ fTodasCls }}" aria-pressed="{{ fTodas }}" data-mail="verTodas">Todas</button><button type="button" class="m-f {{ fSinCls }}" aria-pressed="{{ fSin }}" data-mail="verSin">Sin leer</button>
+<button type="button" class="m-f {{ fComCls }}" aria-pressed="{{ fCom }}" data-mail="verCom">Comunicados</button></div></div>
+<template data-if="hayConvs"><div class="m-convs">
+<template data-list="convs" data-item="c"><button type="button" class="m-c {{ c.cls }}" aria-label="{{ c.aria }}" data-peer="{{ c.id }}" data-action="messages-open"><span class="av {{ c.avCls }}" aria-hidden="true">{{ c.ini }}</span><span class="m-ci"><span class="m-cn"><b>{{ c.nombre }}</b><span class="m-cr">{{ c.rol }}</span></span><span class="m-cs">{{ c.resumen }}</span></span><span class="m-ct"><span>{{ c.hora }}</span><span class="m-n {{ c.nCls }}">{{ c.n }}</span></span></button></template></div></template>
+<template data-if="sinConvs"><div class="m-vac"><b>{{ vacioTxt }}</b><p class="ayuda">{{ vacioAyuda }}</p></div></template><p class="eye m-pie">Mensajería interna de EDUcaT. No se envía correo.</p></section>
+<section class="card m-caja" aria-label="Conversación">
+<template data-if="vistaConv"><div class="m-ch"><span class="av {{ selAvCls }}" aria-hidden="true">{{ selIni }}</span><div><h2 tabindex="-1" id="mail-title">{{ selNombre }}</h2><p class="eye">{{ selRol }}</p></div></div><div id="mail-stream" tabindex="0" class="m-hilo" role="log" aria-live="polite" aria-label="Mensajes de la conversación"><div class="m-hin">
+<template data-if="anteriores"><button type="button" class="enl" data-action="messages-older">Ver anteriores</button></template>
+<template data-if="selVacia"><p class="ayuda" data-empty>Aún no hay mensajes. Escribe el primero.</p></template>
+<template data-list="msgs" data-item="m"><div class="m-b {{ m.cls }}"><b class="{{ m.subjectClass }}">{{ m.subject }}</b><p>{{ m.texto }}</p><span class="m-bm"><span>{{ m.meta }}</span></span></div></template></div></div>
+<template data-if="ultimos"><button type="button" class="enl" data-action="messages-latest">Volver a los últimos mensajes</button></template>
+<template data-if="puedeResp"><form class="m-comp" data-action="messages-send" data-peer="{{ peer }}"><textarea class="campo" aria-label="{{ compAria }}" placeholder="{{ compPh }}" id="mail-text" name="text" autocomplete="off" maxlength="2000" data-mail="onTexto">{{ texto }}</textarea><div class="m-cb"><span class="eye" id="mail-length">{{ textoN }} de 2000</span><button type="submit" class="sm {{ enviarClase }}" aria-label="Enviar mensaje">Enviar</button></div></form></template>
+<template data-if="soloLectura"><p class="ayuda m-comp">{{ soloTxt }}</p></template>
+<template data-if="puedePublicar"><details class="m-otra"><summary>Nuevo comunicado</summary>
+<form data-action="messages-send" class="m-comp" data-peer="{{ peer }}">
+<input class="campo una" type="text" maxlength="80" id="mail-subject" name="subject" aria-label="Asunto" placeholder="Asunto" value="{{ cAsunto }}">
+<textarea class="campo" aria-label="{{ compAria }}" placeholder="{{ compPh }}" id="mail-text" name="text" maxlength="2000">{{ texto }}</textarea>
+<div class="m-cb"><span class="eye" id="mail-length">{{ textoN }} de 2000</span><button type="submit" class="sm {{ enviarClase }}" aria-label="Enviar mensaje">Publicar comunicado</button></div>
+</form></details></template></template>
+<template data-if="vistaNueva"><div class="m-ch"><div><h2>Nueva conversación</h2><p class="eye">{{ destinatarios }}</p></div><button type="button" class="enl fin" data-mail="volver">Cancelar</button></div><div class="m-dest">
+<template data-list="dests" data-item="d"><button type="button" class="m-d" aria-label="{{ d.aria }}" data-peer="{{ d.id }}" data-action="messages-open"><span class="av" aria-hidden="true">{{ d.ini }}</span><span><b>{{ d.nombre }}</b><br><span class="eye">{{ d.rol }}</span></span><span class="eye">{{ d.nota }}</span></button></template></div></template>
+<template data-if="vistaComp">
+<div class="m-ch"><span class="av m-com-ic" aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"></path></svg></span><div><h2 tabindex="-1" id="mail-title">Nuevo comunicado</h2>
+<p class="eye">No admite respuesta. Se publica dentro de EDUcaT, sin correo.</p></div>
+<button type="button" class="enl fin" data-mail="volver">Cancelar</button></div>
+<form class="m-form" data-action="messages-send" data-peer="{{ peer }}">
+<div class="m-para"><span id="para-t">Para</span><div class="m-paras" role="radiogroup" aria-labelledby="para-t">
+<template data-list="paras" data-item="p"><button type="button" class="m-f {{ p.cls }}" role="radio" aria-checked="{{ p.on }}" data-action="messages-publish" data-peer="{{ p.id }}">{{ p.txt }}</button></template>
+</div><span class="eye">{{ paraTxt }}</span></div>
+<label>Asunto<input class="campo una" type="text" maxlength="80" id="mail-subject" name="subject" autocomplete="off" placeholder="Por ejemplo: Cambio de hora de la reunión de ciclo" value="{{ cAsunto }}"></label>
+<label>Texto<textarea class="campo" maxlength="2000" id="mail-text" name="text" placeholder="Escribe el comunicado…">{{ texto }}</textarea></label>
+<div class="m-cb"><span class="eye"><span id="mail-subject-length">{{ cAsuntoN }} de 80</span> · <span id="mail-length">{{ textoN }} de 2000</span></span>
+<button type="submit" class="sm {{ enviarClase }}" aria-label="Enviar mensaje">Publicar comunicado</button></div></form></template>
+<template data-if="vistaLista"><div class="m-vac"><span class="ic"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></span><b>{{ listaTitulo }}</b><p class="ayuda">{{ listaAyuda }}</p></div></template></section></div></main>
+<template data-if="toast"><div class="toast" role="status"><span>{{ toastTexto }}</span><button type="button" aria-label="Cerrar" data-mail="cerrarToast"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></template></div>

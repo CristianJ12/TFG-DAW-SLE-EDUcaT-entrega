@@ -1,0 +1,7 @@
+-- PD V1: schema only; no authority or synthetic rows are installed by Flyway.
+CREATE TABLE pd_assignment (assignment_id varchar(120) PRIMARY KEY, teacher_id varchar(120) NOT NULL, center_id varchar(120) NOT NULL, stage_id varchar(120) NOT NULL, academic_year varchar(20) NOT NULL, level_id varchar(80) NOT NULL, group_id varchar(80) NOT NULL, subject_id varchar(120) NOT NULL, head_revision integer NOT NULL DEFAULT 0);
+CREATE TABLE pd_teacher_assignment (actor_id varchar(120) NOT NULL, assignment_id varchar(120) NOT NULL REFERENCES pd_assignment, PRIMARY KEY(actor_id, assignment_id));
+CREATE TABLE pd_head_grant (actor_id varchar(120) NOT NULL, center_id varchar(120) NOT NULL, stage_id varchar(120) NOT NULL, active boolean NOT NULL, PRIMARY KEY(actor_id, center_id, stage_id));
+CREATE TABLE pd_snapshot (assignment_id varchar(120) NOT NULL REFERENCES pd_assignment, revision integer NOT NULL, state varchar(20) NOT NULL, draft_text varchar(4000) NOT NULL, conformed boolean NOT NULL DEFAULT false, PRIMARY KEY(assignment_id, revision));
+CREATE TABLE pd_event (assignment_id varchar(120) NOT NULL REFERENCES pd_assignment, sequence bigint NOT NULL, revision integer NOT NULL, action varchar(30) NOT NULL, actor_id varchar(120) NOT NULL, occurred_at timestamptz NOT NULL, PRIMARY KEY(assignment_id, sequence));
+CREATE TABLE pd_receipt (actor_id varchar(120) NOT NULL, assignment_id varchar(120) NOT NULL, operation_id varchar(120) NOT NULL, fingerprint varchar(64) NOT NULL, response_json text NOT NULL, PRIMARY KEY(actor_id, assignment_id, operation_id));

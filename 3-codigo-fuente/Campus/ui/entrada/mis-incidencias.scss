@@ -1,0 +1,81 @@
+@use "tokens" as t;
+
+.mis-incidencias {
+  & { margin: 0; font-family: t.$familia-campus, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  *, *::before, *::after { box-sizing: border-box; }
+  h1, h2, p { margin: 0; }
+  a { color: t.$academico; font-weight: 700; text-decoration: none; }
+  a:hover { color: #1A3F7A; }
+  .eye { font-size: 14px; line-height: 1.4; color: t.$gris; }
+  a:focus-visible, button:focus-visible { @include t.foco(t.$academico); outline-offset: 3px; }
+
+  .pag { position: relative; width: 100%; min-height: 100vh; background: t.$hielo; color: t.$pizarra; overflow-x: clip; }
+  .top { position: relative; height: 72px; background: t.$blanco; border-bottom: 1px solid t.$linea; display: flex; align-items: center; padding: 0 40px; gap: 36px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: t.$pizarra; }
+  .marca:hover { color: t.$pizarra; }
+  .nav { display: flex; gap: 2px; height: 100%; }
+  .nav a { position: relative; display: flex; align-items: center; padding: 0 14px; height: 100%; font-size: 16px; font-weight: 700; color: t.$gris; white-space: nowrap; transition: color .15s; }
+  .nav a::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--nc, #{t.$academico}); transform: scaleX(0); transform-origin: center; transition: transform .18s cubic-bezier(.2, .7, .3, 1); }
+  .nav a:hover::after, .nav a:focus-visible::after, .nav a.on::after { transform: scaleX(1); }
+  .nav a:hover, .nav a:focus-visible, .nav a.on { color: var(--nc, #{t.$academico}); }
+
+  .user { margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: 15px; color: t.$pizarra; }
+  .av { width: 40px; height: 40px; border-radius: 50%; background: #EBF1FA; color: t.$academico; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+  .campana { position: relative; width: t.$alto-tactil; height: t.$alto-tactil; border-radius: 50%; border: 1px solid t.$linea; background: t.$blanco; color: t.$pizarra; display: flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
+  .campana:hover { background: t.$hielo; }
+  .yo { display: flex; align-items: center; gap: 10px; padding: 4px 10px 4px 4px; margin: -4px 0; border-radius: 14px; color: inherit; font-weight: 400; line-height: 1.25; }
+  .salir { display: inline-flex; align-items: center; gap: 6px; @include t.alto(t.$alto-tactil, $minimo: true); padding: 0 8px; color: t.$pizarra; }
+  .salir:hover { color: t.$academico; }
+  .menu-b { display: none; align-items: center; gap: 8px; @include t.alto(t.$alto-tactil, $minimo: true); padding: 0 14px; border: 1px solid t.$linea; border-radius: t.$radio-pastilla; background: t.$blanco; color: t.$pizarra; font: 700 15px t.$familia-campus, system-ui, sans-serif; cursor: pointer; }
+  .menu-b:hover { background: t.$hielo; }
+  .menu-p { display: none; }
+
+  .main { max-width: 1200px; margin: 0 auto; padding: 28px 40px 56px; display: flex; flex-direction: column; gap: 20px; }
+  .volver { display: inline-flex; align-items: center; gap: 6px; @include t.alto(t.$alto-tactil, $minimo: true); font-size: 16px; align-self: flex-start; color: t.$academico; font-weight: 700; }
+  .cab h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 8px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .cab .lead { font-size: 18px; line-height: 1.45; color: t.$gris; }
+
+  .card { background: t.$blanco; border: 1px solid t.$linea; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 12px; color: t.$pizarra; }
+  .card-top { display: flex; gap: 14px; align-items: center; }
+  .card h2 { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; }
+  .card p { font-size: 16px; line-height: 1.45; color: t.$gris; }
+  .ic { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .ic-fut { background: t.$hielo; color: t.$borde-campo; }
+  .est { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px; border-radius: t.$radio-pastilla; font-size: 13px; font-weight: 700; white-space: nowrap; align-self: flex-start; }
+  .est-pend { background: t.$blanco; color: t.$gris; border: 1.5px dashed t.$borde-campo; }
+  .chipD { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: #FFCA28; border: 1.5px solid #6B5100; color: #24211A; font: 700 12px t.$familia-campus, system-ui, sans-serif; flex: none; }
+  .nodisp { display: inline-flex; align-items: center; @include t.alto(t.$alto-tactil, $minimo: true); padding: 0 20px; border-radius: t.$radio-pastilla; background: t.$hielo; color: t.$borde-campo; border: 1.5px dashed #B9C2D3; font: 700 15px t.$familia-campus, system-ui, sans-serif; cursor: not-allowed; }
+  .vacio { border: 1.5px dashed #B9C2D3; border-radius: t.$radio-tarjeta; padding: 28px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; background: #FAFBFD; }
+  .vacio-t { color: t.$pizarra; font-weight: 700; }
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav a::after { transition: none; }
+  }
+  @include t.hasta(1100px) {
+    .nav, .yo .nom, .salir .txt { display: none; }
+    .menu-b { display: inline-flex; }
+    .menu-p { display: flex; flex-direction: column; background: t.$blanco; border-bottom: 1px solid t.$linea; padding: 8px 24px 16px; }
+    .menu-p a { display: flex; align-items: center; min-height: 48px; font-size: 17px; color: t.$pizarra; border-bottom: 1px solid #F0F2F6; }
+    .menu-p a.on { color: t.$pizarra; font-weight: 700; }
+    .top { padding: 0 24px; gap: 16px; }
+    .main { padding: 24px; }
+  }
+  @include t.hasta(600px) {
+    .top { padding: 0 16px; height: 64px; gap: 8px; }
+    .marca span { display: none; }
+    .user { gap: 8px; }
+    .main { padding: 20px 16px; }
+    .cab h1 { font-size: 32px; }
+    .card { padding: 18px; border-radius: 20px; }
+    .vacio { padding: 20px; }
+  }
+
+  @include t.hasta(400px) {
+    .top { height:auto; min-height:64px; padding:8px; gap:4px; flex-wrap:wrap; }
+    .user { gap:3px; flex-wrap:wrap; }
+    .yo { margin:0; padding:2px; }
+    .menu-b, .salir { justify-content:center; padding:0; width:44px; }
+    .menu-b { font-size:0; gap:0; }
+  }
+}

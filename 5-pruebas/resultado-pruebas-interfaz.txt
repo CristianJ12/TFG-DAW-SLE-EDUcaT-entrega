@@ -1,0 +1,190 @@
+SLE EDUcaT · V53 (6c66a52235ed) · Pruebas de la interfaz y de los estilos (node --test)
+Orden: python3 -IB campus.py probar-ui   ·   Ejecución del 13/12/2026
+
+✔ regenerates standalone CSS from SCSS without editing the source
+✔ reports stale CSS without changing either file and accepts current CSS
+✔ u-family can request connected appointments and only respond on its own turn
+✔ u-tutor can request connected appointments and only respond on its own turn
+✔ only the authorized tutor receives a family destination selector
+✔ only the connected tutor sees projected family labels on appointment rows
+✔ connected operation without server capability neither displays nor sends appointment commands
+✔ P0 exposes the appointment route and POST only to a capable synthetic participant
+✔ academic module renders timetable, classroom workflow, coverage and scoped grades safely
+✔ teacher cannot assign coverage; management assignment alerts only recipient
+✔ teacher closes assigned session once, preserving attendance, homework and incident; closed record is immutable
+✔ student sees only own grades and other roles cannot mutate attendance or close tutor day early
+✔ failed local persistence does not claim mutation succeeded
+✔ La siguiente clase es la primera abierta del docente en el mismo día y grupo
+✔ El horario ambiguo o incompleto no sugiere un inicio
+✔ Un cierre solo se confirma si coinciden profesor, sesión, fecha, grupo y campos
+✔ El formulario de cierre requiere lista confirmada y sesión abierta
+✔ La jornada nominal salta al primer grupo posterior de ese docente y centro
+✔ requires explicit positive attendance confirmation for the exact nonblank session
+✔ reports absent information without borrowing from an open session or fabricating a plan
+✔ keeps closed history, current plan and recorded progress separate and read-only
+✔ connected bootstraps through public API and renders username/password login without local demo identities
+✔ Campus timer hides Jefatura history after a same-session GET denial
+✔ a Campus refresh delayed by PD does not restart after logout
+✔ connected login uses credentials, renews CSRF, and trusts bootstrap identity without a role picker
+✔ connected command is posted with CSRF and UUID; rejection leaves input and authoritative state unchanged
+✔ inbox keeps three loaded and visible when bootstrap completes last
+✔ inbox keeps three loaded and visible when inbox completes last
+✔ inbox clears on identity change and does not restore an older response
+✔ inbox clears on logout and does not restore an older response
+✔ inbox clears on scope denial and does not restore an older response
+✔ inbox clears on confirmed empty and does not restore an older response
+✔ inbox timer updates the header without replacing a focused unsaved editor
+✔ late anonymous bootstrap does not replace the live login DOM before keyboard submission
+✔ late demo discovery updates only the demo slot, not the manual form
+✔ authenticated bootstrap 401 and explicit logout clear identity and replace credential inputs
+✔ development login offers exactly the eight server-enabled accounts
+✔ development login supplies demo password automatically and preserves manual login
+✔ development login disabled keeps manual login without demo credentials
+✔ offline mode preserves demo login and connected build uses ui/dist/index.html
+✔ core API exposes demo identities, role-aware route registry and escaping
+✔ unavailable persistence returns false and does not claim success
+✔ reload restores seeded module data and profile through stable shared state
+✔ malformed and partial local state are normalized without breaking module counters
+✔ recipient inbox marks only the current profile alert as read and reset is scoped
+✔ offline canvas login handles a submit-button click without native form submission
+✔ teacher welcome rotates without repaint or persistence and is restricted to teacher Inicio
+✔ offline canvas submit-button clicks keep validation and execute an action once
+✔ demo login and profile switch use public event dispatch; direct hashes enforce role access
+✔ P0 mounts private recipient coverage at home and uses the existing CSRF command transport
+✔ P0 Jefatura uses only issued, uses the proposed candidate, and hides private actions on denial
+✔ Inicio Jefatura shows one escaped acceptance notice from the current issued offer only
+✔ P0 discards a late GET after logging out and handles a fresh 401 as session expiry
+✔ current server gate opens the right panel and a command re-reads projection and timetable
+✔ 401/403, navigation and stale same-identity results never restore controls
+✔ a rejected command or failed confirmation does not claim success or change the projected answer
+✔ isolated SPA demo offers two synthetic sessions and only the recipient can resolve them
+✔ refused commands leave projection unchanged and never show a success message
+✔ demo build cannot emit a connected artifact
+✔ Inicio docente muestra jornada y LMS propios sin sumar la sesión de tutoría
+✔ Filtro por materia, vacío y limpieza conservan el control y su foco
+✔ Consultar, filtrar y limpiar no muta datos ni persiste; vacíos defensivos
+✔ tutor and family render the authorized conversation, thread choice, and mode-accurate persistence copy
+✔ message action submits selected thread and student through the connected API without local mutation
+✔ family view scopes child data, escapes text, and stores messages locally without delivery claims
+✔ family mutation rejects non-family roles without changing records
+✔ family request holds its slot until tutor confirmation and only the assigned family can accept changes
+✔ administrator can configure the response period and unauthorized or invalid changes preserve it
+✔ ERP is management-only, validates purchase quantities and receives an order once
+✔ Inicio presenta solo la proyección familiar, con escape, fechas válidas y estado vacío
+✔ El permiso de asistencia no concede deberes y la retirada del permiso oculta la proyección
+✔ Dirección muestra C06 en un bloque separado de asistencia y escapa los nombres
+✔ C06 exige Dirección, permiso, confirmación y un vínculo vigente para ambos comandos
+✔ Fichaje B usa la cuenta activa, muestra solo los destinos disponibles y conserva la selección
+✔ la entrada envía solo la acción propia con CSRF, evita el doble clic y no realiza la salida
+✔ una respuesta tardía tras invalidación nunca recupera marcas ni autoriza un POST
+✔ el mes nominal respeta Madrid, año bisiesto y horario de verano sin copiar el calendario de Demo
+✔ no autoriza roles ajenos, cuentas sin vínculo ni la Demo por grupo distinto
+✔ fallos y datos incoherentes permiten reconsultar, nunca simulan una entrada
+✔ al salir de la vista, el mes se descarta y se vuelve a leer al regresar
+✔ student sees own courses and submission only; user text is escaped
+✔ student can submit text to assigned activity and only own submission changes
+✔ student cannot alter another learner submission; rejected input preserves state
+✔ teaching role creates course activity and marks only in-scope submission
+✔ failed persistence reports failure and does not claim saved success
+✔ Horario efectivo Día uses only valid, dated sessions assigned to the connected teacher
+✔ basic agenda shows only the assigned teacher’s closed lesson and homework, even without roll call
+✔ Horario efectivo Semana spans the canonical Monday through Sunday across a year boundary
+✔ Horario efectivo Día y Semana follow the current projection after an accepted substitute assignment
+✔ Horario does not appear on management Home or change the connected workspace route gate
+✔ teacher saves only assigned attendance via the confirmed contract
+✔ SSE bootstrap restores focused Home navigation after repaint, but not after role loss
+✔ SSE bootstrap protects the active editor .p0-attendance form while an update is in flight
+✔ SSE bootstrap protects the active editor [data-class-close] while an update is in flight
+✔ SSE bootstrap protects the active editor [data-action="practice-save"] while an update is in flight
+✔ family consumes only a fresh authorized bootstrap projection and clears it on same-session revoke
+✔ attendance fails closed for an HTTP denial or a bootstrap with the wrong actor
+✔ director submits versioned grants and revocations from server rows
+✔ connected P0 demo opens with a required, empty profile selection
+✔ seven demo profiles supplied by the enabled endpoint; no minor chat route
+✔ a delayed family response cannot restore data after logout
+✔ keyboard login success focuses main even when the incoming hash was already home
+✔ teacher tables are named by session and Save retains the visible label plus pupil context
+✔ synthetic timetable resource matches the validated generator subset
+✔ connected teacher welcome uses the server identity and rotates only in Inicio (teacherDayDemo=false)
+✔ connected teacher welcome uses the server identity and rotates only in Inicio (teacherDayDemo=true)
+✔ connected Inicio renders a separate synthetic timetable only for the current 3A teacher
+✔ connected Inicio shows only a current calendar projection and preserves its offset and precision
+✔ PD sample displays simulated precomputed evidence and downloads exact synthetic PDFs
+✔ the loader fails closed when manifiesto.json is missing
+✔ the loader fails closed when muestra-positiva.pdf is missing
+✔ the loader fails closed when resultado.json is missing
+✔ the loader fails closed when config-demo.json is missing
+✔ the loader fails closed when informe-ejemplo.pdf is missing
+✔ the loader independently checks length and digest for muestra-positiva.pdf
+✔ the loader independently checks length and digest for resultado.json
+✔ the loader independently checks length and digest for config-demo.json
+✔ the loader independently checks length and digest for informe-ejemplo.pdf
+✔ the loader rejects mismatched pdf_sha256 even when the manifest matches
+✔ the loader rejects mismatched schema even when the manifest matches
+✔ the loader rejects mismatched rule_version even when the manifest matches
+✔ the loader rejects mismatched min_sessions even when the manifest matches
+✔ the loader rejects mismatched context even when the manifest matches
+✔ teacher reads server history, submits draft then finishes saved revision; close is a link
+✔ Jefatura only offers conformance for eligible current head; refusal removes private view
+✔ conflict preserves draft through a manual refresh and never submits automatically
+✔ background GET removes authorized PD data on 401, 403 or 404 without a user action
+✔ authorized background GET keeps the current draft and its expected revision
+✔ background GET never overlaps a PD command, and late responses cannot restore a session
+✔ only the authorized teacher of the demo assignment sees the sample until revocation
+✔ session exit discards even in-flight server responses
+✔ connected registration is off by default and requires exact opt-in
+✔ connected opt-in assembles exactly one registration destination
+✔ class drafts are included only in the explicitly enabled connected lab artifact
+✔ coverage artifact is unchanged by the registration flag
+✔ renders the server roster in order, starts blank and offers native named P/F/R/S controls
+✔ bulk marking is reversible and warns before losing exceptions or marks
+✔ invalid changes and incomplete drafts cannot submit or advance
+✔ save submits exactly one complete payload, locks while pending, and opens only on authoritative success
+✔ rejected, negative, malformed and different-roster responses retain the draft and allow retry
+✔ server-confirmed and closed rosters are read-only; invalid snapshots fail closed
+✔ marks once in order and reopens the saved timestamps without overwriting on repeats
+✔ rejects non-demo, wrong actor and invalid actions before any write
+✔ Horario on synthetic Inicio replaces the legacy preview once and retains clock and session details
+✔ only the authorized journey probes GET; POST uses CSRF and shows server day and marks
+✔ 404, 403 and invalid projections do not enable clock writes
+✔ 503 exposes retry; a valid 409 replaces the projection without claiming success
+✔ late marks are discarded across an identity change; 401 expires the active session
+✔ a stale clock 401 cannot sign out a different actor
+✔ connected Inicio uses the exact server occurrence, keeps a reversible complete draft, and only advances on matching server confirmation
+✔ ungranted, foreign and undated sessions cannot start from Inicio or another route
+✔ late start results do not advance after changing route or actor
+✔ a pending server list can be resumed on Inicio; a stale save cannot advance a different occurrence
+✔ INC-01 persists multiple private records after Continue and reopens without another POST
+✔ INC-01 valida las medidas privadas y conserva el borrador si el servidor no las confirma
+✔ INC-01 validates Other, preserves edits on lost or mismatched response and reuses the command key
+✔ draft gates preserve the existing step and discard drafts on route, actor or occurrence changes
+✔ DOC-04 saves only the exact live occurrence, with no student fields, and displays private server text
+✔ DOC-04 retains input on rejected, mismatched and unchanged command responses
+✔ DOC-04 ignores late acknowledgements and cannot submit off-lab or when the live scope is revoked
+✔ the existing CSRF retry reuses the start command ID and never opens a denied list
+✔ a nominal teacher without a main group uses the Madrid clock and the exact projected center
+✔ an interrupted notification stream updates only the connection note, keeping the focused content mounted
+✔ staff accounts omit inbox transport, including when switching from and back to an authorized account
+✔ offline synthetic journey preserves its authorized schedule, session cards and academic route
+✔ local close and internal incident use the existing academic action and saved state
+✔ missing or unknown data never creates a session, closure state or fichaje
+✔ El resumen separa lo trabajado de lo pendiente sin inventar contenidos
+✔ Solo se puede cerrar una clase con contenidos marcados en sus tres estados
+✔ La asistencia y las anotaciones se cuentan en la sesión indicada
+✔ Mi aula usa asignaciones propias, fichas enriquecidas y consulta sin modificar asistencia
+✔ libros propios contienen capítulos originales, recursos estándar/adaptados y contenido escapado
+✔ perfil propio persiste, restaura tras recarga y no convierte datos personales en permisos
+✔ perfil rechaza valores inválidos y fallo de almacenamiento conserva borrador sin falso guardado
+✔ connected sin workspace informa error y no inventa alumnado ni libros locales
+✔ connected protege edición frente al refresco y sólo envía seis campos; error mantiene borrador
+✔ una respuesta de refresco en vuelo no reemplaza un perfil que empezó a editarse después
+✔ un guardado lento bloquea la edición y libera el formulario al recibir la respuesta
+✔ descartar o quitar foto invalida callbacks diferidos de FileReader e Image
+✔ refresh conserva fichas y capítulos abiertos o cerrados por cuenta sin mutar datos; logout limpia
+
+tests 180
+pass 180
+fail 0
+cancelled 0
+skipped 0
+todo 0

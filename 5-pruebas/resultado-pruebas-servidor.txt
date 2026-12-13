@@ -1,0 +1,31 @@
+SLE EDUcaT · V53 (6c66a52235ed) · Pruebas del servidor (JUnit 5, Maven)
+Orden: python3 -IB campus.py probar-java   ·   Ejecución del 13/12/2026, 15:47
+
+edu.educat.CampusMessagesTest  ·  Tests run: 3, Failures: 0, Errors: 0, Skipped: 1
+edu.educat.CommandRulesTest  ·  Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.CoveragePlannerTest  ·  Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.CoveragePlanningTest  ·  Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.DemoAccountBootstrapTest  ·  Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.DemoAuthTest  ·  Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.FamilyAppointmentsAccessTest  ·  Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.FamilyAppointmentsApiTest  ·  Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.FamilyAppointmentsTest  ·  Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.FamilyClassSummaryTest  ·  Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.NotificationStreamSessionTest  ·  Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.RegistrationSimulationAccessTest  ·  Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.ReviewStateTest  ·  Tests run: 21, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.RuntimeConfigurationTest  ·  Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.ScheduledCoverageTest  ·  Tests run: 15, Failures: 0, Errors: 0, Skipped: 15
+edu.educat.SecurityErrorEncodingTest  ·  Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.TeacherClockControllerTest  ·  Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+edu.educat.TeacherClockMonthTest  ·  Tests run: 4, Failures: 0, Errors: 0, Skipped: 4
+edu.educat.TeacherClockRepositoryTest  ·  Tests run: 1, Failures: 0, Errors: 0, Skipped: 1
+edu.educat.TeacherScheduleTest  ·  Tests run: 5, Failures: 0, Errors: 0, Skipped: 5
+edu.educat.WorkspaceProfileTest  ·  Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+
+TOTAL · Tests run: 118, Failures: 0, Errors: 0, Skipped: 26
+BUILD SUCCESS
+
+Ejecución adicional con las variables del modo Demo activas en el entorno (15:46):
+TOTAL · Tests run: 118, Failures: 1, Errors: 0, Skipped: 26
+Caso que falla: edu.educat.DemoAuthTest.timetablePreviewIsReadOnlyAndIndependentOfCalendarFlag (línea 143)

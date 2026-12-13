@@ -1,0 +1,24 @@
+@use "tokens" as t;
+
+body{margin:0;font-family:t.$familia-lienzo,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+.err-wrap{position:relative;width:1280px;height:800px;overflow:hidden;background:t.$blanco;color:t.$pizarra;display:flex;flex-direction:column;font:16px/1.5 t.$familia-lienzo,system-ui,sans-serif}
+.err-head{padding:24px 48px}
+.marca{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:t.$pizarra}
+.marca b{font-size:22px;letter-spacing:-0.03em;line-height:1.05}
+.err-main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1180px;width:100%;margin:0 auto;padding:12px 48px 48px}
+.err-art{background:t.$hielo;border-radius:28px;padding:28px;display:flex;justify-content:center}
+.lapiz{width:100%;max-width:340px;height:auto;transform-origin:50% 94%;animation:balanceo 3.2s ease-in-out infinite}
+@keyframes balanceo{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+.err-num{margin:0 0 6px;font-size:136px;font-weight:700;line-height:.9;letter-spacing:-0.05em}
+.err-copy{display:flex;flex-direction:column;gap:16px}
+.t-h1{margin:0;font-size:40px;line-height:1.1;letter-spacing:-0.03em;font-weight:700}
+.lead{margin:0;font-size:18px;line-height:1.48;color:t.$gris}
+.err-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.err-foot{padding:18px 48px;font-size:13px;color:t.$gris;border-top:1px solid t.$linea}
+.pri,.sec{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;@include t.alto(t.$alto-boton, $minimo: true);padding:0 28px;border-radius:t.$radio-pastilla;font:700 17px t.$familia-lienzo,sans-serif;transition:background-color .15s;cursor:pointer;border:1.5px solid transparent}
+.pri{background:t.$pizarra;color:t.$blanco}.pri:hover{background:#3A4E70;color:t.$blanco}.pri:active{background:#0B111C}
+.sec{background:t.$blanco;color:t.$pizarra;border-color:t.$pizarra}.sec:hover{background:t.$hielo}.sec:active{background:t.$linea}
+.pri:focus-visible,.sec:focus-visible{@include t.foco(t.$academico);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.lapiz{animation:none}}
+@include t.errores-fluidos;

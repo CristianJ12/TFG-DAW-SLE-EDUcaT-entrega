@@ -1,0 +1,64 @@
+@use "sass:map";
+
+// Valores de ds/educat/tokens.json y tokens.css, lienzo 1797119365-fea6.
+$academico: #2456a6;
+$lms: #6740a6;
+$familias: #276c50;
+$erp: #94501d;
+$pizarra: #243248;
+$gris: #596579;
+$hielo: #f5f6fa;
+$linea: #dde2eb;
+$blanco: #fff;
+$borde-campo: #8a95a8;
+$familia-lienzo: "DM Sans";
+$familia-campus: "EDUcaT DM Sans";
+$alto-campo: 52px;
+$alto-boton: 54px;
+$alto-tactil: 44px;
+$radio-campo: 12px;
+$radio-tarjeta: 16px;
+$radio-pastilla: 999px;
+$borde-foco: 3px;
+
+$referencias: ("movil": 320px, "tableta": 768px, "escritorio": 1440px);
+
+@mixin hasta($ancho) {
+  @media (max-width: $ancho) {
+    @content;
+  }
+}
+
+@mixin referencia($nombre) {
+  @media (width: map.get($referencias, $nombre)) {
+    @content;
+  }
+}
+
+@mixin alto($alto, $minimo: false) {
+  @if $minimo {
+    min-height: $alto;
+  } @else {
+    height: $alto;
+  }
+}
+
+@mixin foco($color: $academico) {
+  outline: $borde-foco solid $color;
+}
+
+@mixin errores-fluidos {
+  @include hasta(1279px) {
+    .err-wrap { width:100%; height:auto; min-height:100svh }
+    .err-main { gap:24px; padding:16px clamp(16px,4vw,48px) 32px }
+    .err-main > * { min-width:0 }
+    .err-head, .err-foot { padding:20px clamp(16px,4vw,48px) }
+    .err-num { font-size:clamp(72px,12vw,136px) }
+    .t-h1 { font-size:clamp(28px,5vw,40px) }
+  }
+  @include hasta(768px) {
+    .err-main { grid-template-columns:100% }
+    .lapiz { max-height:24svh }
+    .err-actions > * { flex:1 1 220px; text-align:center; padding-inline:12px }
+  }
+}

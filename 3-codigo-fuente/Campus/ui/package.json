@@ -1,0 +1,15 @@
+{
+  "name": "@educat/ui-styles",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Optional Sass authoring tooling for the EDUcaT frontend",
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "styles:build": "node styles.cjs",
+    "styles:check": "node styles.cjs --check",
+    "test:sass": "node --test sass-tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "sass": "1.109.0"
+  }
+}

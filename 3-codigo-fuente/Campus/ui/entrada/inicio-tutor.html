@@ -1,0 +1,27 @@
+<section class="rol" aria-labelledby="rol-t">
+  <div class="rol-cab">
+    <div><p class="eye">Tu tutoría{{ grupo }}</p><h2 id="rol-t" tabindex="-1">Hoy en tu grupo</h2></div>
+    <template data-if="citas"><a class="enl" href="#family" title="Citas de tutoría con las familias">Abrir Mi tutoría</a></template>
+    <template data-if="sinCitas"><button type="button" class="enl" disabled>Abrir Mi tutoría</button></template>
+    <div class="car-nav"><button type="button" class="car-b" data-car="-1" aria-label="Anterior"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><button type="button" class="car-b" data-car="1" aria-label="Siguiente"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></div>
+  </div>
+  <div class="rk-grid" tabindex="0" role="group" aria-labelledby="rol-t">
+    <div class="rk {{ alerta }}"><span class="n">{{ faltas }}</span><span class="l">Faltas hoy</span>
+      <p>{{ asistencia }}</p>
+      <div class="acc"><template data-if="verAsistencia"><a class="sec sm" href="#attendance-p0">Ver asistencia</a></template></div>
+    </div>
+    <div class="rk"><span class="n">—</span><span class="l">Incidencias nuevas</span>
+      <p>Sin registro de incidencias del grupo disponible.</p>
+      <div class="acc"><button type="button" class="sec sm" disabled>Revisar</button></div>
+    </div>
+    <div class="rk"><span class="n" data-family-unread>—</span><span class="l">Mensajes de familias</span>
+      <p data-family-info>Sin datos de conversaciones con familias.</p>
+      <div class="acc"><template data-if="mensajes"><a class="sec sm" href="#messages">Abrir mensajes</a></template></div>
+    </div>
+    <div class="rk {{ grupoCls }}"><span class="n">{{ grupoN }}</span><span class="l">Cerrar el día del grupo</span>
+      <p>{{ grupoTxt }}</p>
+      <div class="acc"><span class="off sm" aria-disabled="true">{{ accion }}</span></div>
+    </div>
+  </div>
+  <p class="eye">Cerrar el día del grupo es distinto de cerrar tus clases y de fichar la salida.</p>
+</section>

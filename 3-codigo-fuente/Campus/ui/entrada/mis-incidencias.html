@@ -1,0 +1,57 @@
+<div class="mis-incidencias" data-mis-incidencias>
+<div class="pag">
+<header class="top">
+  <a class="marca" href="#home" title="Ir a mi inicio"><svg role="img" aria-label="EDUcaT" width="36" height="36" viewBox="0 0 128 128"><defs><mask id="cm-inc" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect width="128" height="128" fill="#FFFFFF"></rect><rect x="24" y="42" width="80" height="22" rx="1.5" fill="#000000"></rect><rect x="53" y="42" width="22" height="88" fill="#000000"></rect></mask></defs><g mask="url(#cm-inc)"><path fill="#2456A6" d="M 0,0 H 36 A 28,28 0 0 1 64,28 V 64 H 28 A 28,28 0 0 1 0,36 Z"></path><path fill="#6740A6" d="M 128,0 H 92 A 28,28 0 0 0 64,28 V 64 H 100 A 28,28 0 0 0 128,36 Z"></path><path fill="#276C50" d="M 0,128 V 92 A 28,28 0 0 1 28,64 H 64 V 100 A 28,28 0 0 1 36,128 Z"></path><path fill="#94501D" d="M 128,128 V 92 A 28,28 0 0 0 100,64 H 64 V 100 A 28,28 0 0 0 92,128 Z"></path></g></svg><span>EDUcaT</span></a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#home">Mi día</a>
+    <a href="#horario">Horario</a>
+    <a href="#fichaje">Fichaje</a>
+    <a href="#espacio">Espacio personal</a>
+    <a href="#mis-incidencias" class="on" aria-current="page">Mis incidencias</a>
+  </nav>
+  <div class="user">
+    <a class="campana" href="#messages" aria-label="Mensajes"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M3.5 7.5l8.5 6 8.5-6"></path></svg></a>
+    <a class="campana" href="#notifications" aria-label="Avisos"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15z"></path><path d="M10 21h4"></path></svg></a>
+    <a class="yo" href="#profile" title="Mi perfil"><span class="av" aria-hidden="true">{{ initials }}</span><span class="nom"><b>{{ name }}</b><br><span class="eye">{{ roleLabel }}</span></span></a>
+    <button type="button" class="menu-b" aria-label="Menú" data-inc-action="toggle-menu" aria-expanded="{{ menuAria }}" aria-controls="inc-menu-p"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>Menú</button>
+    <a class="salir" href="#login" data-action="logout" aria-label="Salir"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M15 8l4 4-4 4M19 12H9"></path></svg><span class="txt">Salir</span></a>
+  </div>
+</header>
+
+<template data-if="menuOpen">
+<nav class="menu-p" id="inc-menu-p" aria-label="Principal">
+  <a href="#home">Mi día</a>
+  <a href="#horario">Horario</a>
+  <a href="#fichaje">Fichaje</a>
+  <a href="#espacio">Espacio personal</a>
+  <a class="on" aria-current="page" href="#mis-incidencias">Mis incidencias</a>
+  <a href="#profile">Mi perfil</a>
+</nav>
+</template>
+
+<main class="main">
+  <a class="volver" href="#espacio">‹ Volver a Espacio personal</a>
+  <div class="cab">
+    <h1>Mis incidencias<span class="chipD" title="Pantalla de demostración prevista: aún sin implementar" aria-label="Demo">D</span></h1>
+    <p class="lead">Las incidencias que registras en tus clases y fuera de ellas, con su estado.</p>
+  </div>
+  <section class="card" aria-labelledby="estado-t">
+    <div class="card-top"><span class="ic ic-fut"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.5"></path><circle cx="12" cy="12" r="9"></circle></svg></span><span class="est est-pend">Sin implementar</span></div>
+    <h2 id="estado-t">Página prevista, todavía sin funcionar</h2>
+    <p>Esta página forma parte de la arquitectura prevista. Aquí se verán tus incidencias, las que registras desde una clase y las que registras fuera de ella, con su estado. Aún no se puede usar.</p>
+  </section>
+  <section class="card" aria-labelledby="lista-t">
+    <h2 id="lista-t">Incidencias</h2>
+    <div class="filtros" aria-label="Filtros (pendientes de implementar)">
+      <span class="nodisp" aria-disabled="true">Todas</span>
+      <span class="nodisp" aria-disabled="true">Abiertas</span>
+      <span class="nodisp" aria-disabled="true">Cerradas</span>
+    </div>
+    <div class="vacio">
+      <p class="vacio-t">Aún no hay incidencias que mostrar.</p>
+      <p>Cuando esté implementada, aquí aparecerán las incidencias de tus clases y las que registres fuera de clase.</p>
+    </div>
+  </section>
+</main>
+</div>
+</div>

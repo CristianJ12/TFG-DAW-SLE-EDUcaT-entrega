@@ -1,0 +1,55 @@
+@use "tokens" as t;
+
+body{margin:0;font-family:t.$familia-lienzo,system-ui,sans-serif}[data-view]:not([data-view="error-500"])
+a{color:t.$academico}[data-view]:not([data-view="error-500"]) a:hover{color:#1A3F7A}[data-view]:not([data-view="error-500"])
+.pri{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;@include t.alto(t.$alto-boton);border:0;border-radius:t.$radio-pastilla;background:t.$pizarra;color:t.$blanco;font:700 17px t.$familia-lienzo,sans-serif;width:100%;transition:background-color .15s;cursor:pointer}[data-view]:not([data-view="error-500"])
+.pri:hover{background:#3A4E70;color:t.$blanco}[data-view]:not([data-view="error-500"]) .pri:active{background:#0B111C}[data-view]:not([data-view="error-500"])
+.pri:focus-visible,[data-view]:not([data-view="error-500"]) .sec:focus-visible,[data-view]:not([data-view="error-500"]) input:focus-visible{@include t.foco(t.$academico);outline-offset:3px}[data-view]:not([data-view="error-500"])
+.sec{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;@include t.alto(t.$alto-boton);border-radius:t.$radio-pastilla;background:t.$blanco;border:1.5px solid t.$pizarra;color:t.$pizarra;font:700 17px t.$familia-lienzo,sans-serif;width:100%;cursor:pointer;transition:background-color .15s}[data-view]:not([data-view="error-500"])
+.sec:hover{background:t.$hielo;color:t.$pizarra}[data-view]:not([data-view="error-500"]) .sec:active{background:t.$linea}[data-view]:not([data-view="error-500"])
+.campo{box-sizing:border-box;width:100%;@include t.alto(t.$alto-campo);border:1px solid t.$borde-campo;border-radius:t.$radio-campo;padding:0 16px;font:400 16px t.$familia-lienzo,sans-serif;color:t.$pizarra;background:t.$blanco}[data-view]:not([data-view="error-500"])
+.campo:focus{@include t.foco(t.$academico);outline-offset:0;border-color:t.$academico}[data-view]:not([data-view="error-500"])
+.campo.mal{border-color:#8C3030;background:#FBEAEA}[data-view]:not([data-view="error-500"])
+.msg{font-size:14px;color:#8C3030;font-weight:700}
+[data-view="error-500"] *,[data-view="error-500"] *::before,[data-view="error-500"] *::after{box-sizing:border-box}
+[data-view="error-500"] .err-wrap{position:relative;width:1280px;height:800px;overflow:hidden;background:t.$blanco;color:t.$pizarra;display:flex;flex-direction:column;font:16px/1.5 t.$familia-lienzo,system-ui,sans-serif}
+[data-view="error-500"] .err-head{padding:24px 48px}
+[data-view="error-500"] .marca{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:t.$pizarra}
+[data-view="error-500"] .marca b{font-size:22px;letter-spacing:-0.03em;line-height:1.05}
+[data-view="error-500"] .err-main{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;max-width:1180px;width:100%;margin:0 auto;padding:12px 48px 48px}
+[data-view="error-500"] .err-art{background:t.$hielo;border-radius:28px;padding:28px;display:flex;justify-content:center}
+[data-view="error-500"] .lapiz{width:100%;max-width:340px;height:auto;transform-origin:50% 94%;animation:balanceo 3.2s ease-in-out infinite}
+@keyframes balanceo{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+[data-view="error-500"] .err-num{margin:0 0 6px;font-size:136px;font-weight:700;line-height:.9;letter-spacing:-0.05em}
+[data-view="error-500"] .err-copy{display:flex;flex-direction:column;gap:16px}
+[data-view="error-500"] .t-h1{margin:0;font-size:40px;line-height:1.1;letter-spacing:-0.03em;font-weight:700}
+[data-view="error-500"] .lead{margin:0;font-size:18px;line-height:1.48;color:t.$gris}
+[data-view="error-500"] .err-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+[data-view="error-500"] .err-foot{padding:18px 48px;font-size:13px;color:t.$gris;border-top:1px solid t.$linea}
+[data-view="error-500"] .pri,[data-view="error-500"] .sec{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;@include t.alto(t.$alto-boton, $minimo: true);padding:0 28px;border-radius:t.$radio-pastilla;font:700 17px t.$familia-lienzo,sans-serif;transition:background-color .15s;cursor:pointer;border:1.5px solid transparent}
+[data-view="error-500"] .pri{background:t.$pizarra;color:t.$blanco}[data-view="error-500"] .pri:hover{background:#3A4E70;color:t.$blanco}[data-view="error-500"] .pri:active{background:#0B111C}
+[data-view="error-500"] .sec{background:t.$blanco;color:t.$pizarra;border-color:t.$pizarra}[data-view="error-500"] .sec:hover{background:t.$hielo}[data-view="error-500"] .sec:active{background:t.$linea}
+[data-view="error-500"] .pri:focus-visible,[data-view="error-500"] .sec:focus-visible{@include t.foco(t.$academico);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.lapiz{animation:none}}
+
+#pagar:disabled { opacity: .8; }
+
+[data-view="error-500"] { @include t.errores-fluidos; }
+// Sustituir solo las coordenadas fijas del lienzo en pantallas estrechas.
+@include t.hasta(1279px) {
+  [data-view="registro"] > div, [data-view="pago"] > div {
+    width:100% !important; height:auto !important; min-height:100svh;
+  }
+  #registro {
+    position:relative !important; max-width:100%;
+    padding:32px clamp(16px,7vw,96px) !important;
+  }
+  [data-view="pago"] > div {
+    box-sizing:border-box; padding:clamp(12px,4vw,40px);
+    > div { position:static !important }
+    > div:last-child {
+      max-width:100%; margin:32px auto; padding:clamp(16px,5vw,40px) !important;
+      > div { flex-wrap:wrap; gap:12px; overflow-wrap:anywhere }
+    }
+  }
+}

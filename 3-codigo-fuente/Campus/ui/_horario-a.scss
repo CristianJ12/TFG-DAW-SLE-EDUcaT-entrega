@@ -1,0 +1,223 @@
+@use "entrada/tokens" as edu;
+
+.horario-a {
+  --horario-accent: #{edu.$academico};
+  --horario-cell-even: #dce7f6;
+  --horario-cell-odd: #f3f7fc;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 28px 0 48px;
+  color: edu.$pizarra;
+  font-family: edu.$familia-campus, edu.$familia-lienzo, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+
+  &[data-view="centro"] { --horario-accent: #{edu.$lms}; }
+  &[data-view="guardias"] {
+    --horario-accent: #{edu.$erp};
+    --horario-cell-even: #f3e4d5;
+    --horario-cell-odd: #fcf7f1;
+  }
+
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(32px, 5vw, 40px); line-height: 1.1; letter-spacing: -.03em; margin-bottom: 8px; }
+  p { color: edu.$gris; font-size: 14px; }
+
+  :is(a, button):focus-visible {
+    @include edu.foco;
+    outline-offset: 3px;
+  }
+}
+
+.horario-a-back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: edu.$alto-tactil;
+  font-weight: 700;
+}
+
+.horario-a-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.horario-a-segment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid edu.$linea;
+  border-radius: edu.$radio-pastilla;
+  background: edu.$blanco;
+  max-width: 100%;
+
+  button {
+    min-height: edu.$alto-tactil;
+    padding: 0 20px;
+    color: edu.$gris;
+    background: transparent;
+    border: 0;
+    border-radius: edu.$radio-pastilla;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+
+    &:hover { background: edu.$hielo; color: edu.$pizarra; }
+    &[aria-pressed="true"] { background: var(--horario-accent); color: edu.$blanco; }
+  }
+}
+
+.horario-a-card {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  background: edu.$blanco;
+  border: 1px solid edu.$linea;
+  border-radius: 24px;
+
+  h2 { font-size: 20px; letter-spacing: -.01em; }
+  .horario-a-empty { padding: 14px 18px; border-radius: edu.$radio-tarjeta; background: #fdf1e3; color: #7a4a12; }
+}
+
+.horario-a-grid {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 6px;
+  caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  th, td { padding: 8px 10px; border: 0; }
+  thead th { text-align: center; text-transform: capitalize; }
+  th:first-child { width: 120px; }
+  tbody th { color: edu.$gris; font-size: 14px; }
+  td {
+    background: var(--horario-cell-even);
+    border-radius: edu.$radio-campo;
+    height: 58px;
+    vertical-align: middle;
+  }
+  tr:nth-child(even) td { background: var(--horario-cell-odd); }
+  .horario-a-entry + .horario-a-entry { margin-top: 8px; }
+}
+
+.horario-a-entry {
+  display: grid;
+  gap: 3px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.horario-a-days { display: none; }
+
+@include edu.hasta(1024px) {
+  .horario-a-grid { display: none; }
+  .horario-a-days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
+    section { min-width: 0; }
+    h3 { margin-bottom: 6px; font-size: 16px; text-transform: capitalize; }
+    ul { list-style: none; display: grid; gap: 6px; padding: 0; margin: 0; }
+    li { padding: 8px 10px; background: var(--horario-cell-even); border-radius: edu.$radio-campo; }
+    li:nth-child(even) { background: var(--horario-cell-odd); }
+  }
+}
+
+@include edu.hasta(520px) {
+  .horario-a { padding-top: 12px; }
+  .horario-a-card { padding: 12px; }
+  .horario-a-segment { border-radius: edu.$radio-tarjeta; }
+  .horario-a-segment button { flex: 1 1 auto; padding-inline: 8px; }
+}
+
+// HorarioA · semana de ejemplo fechada por el servidor.
+.horario-a-sample {
+  width: min(1200px, calc(100% - 48px));
+  min-height: auto;
+  padding-inline: 0;
+  align-content: start;
+
+  &[data-view="centro"] {
+    --horario-cell-even: #e8e1f3;
+    --horario-cell-odd: #f8f5fc;
+    --horario-ink: #4a2c7a;
+    --horario-hover: #523286;
+  }
+  &[data-view="guardias"] {
+    --horario-ink: #7a4a12;
+    --horario-hover: #7a4117;
+  }
+  header p { margin-top: 2px; line-height: 1.4; }
+  .horario-a-back { color: edu.$academico; text-decoration: none; }
+  .horario-a-back:hover { color: #1a3f7a; }
+  .horario-a-segment button {
+    touch-action: manipulation;
+    &:hover { background: edu.$hielo; color: edu.$pizarra; }
+    &[aria-selected="true"] { background: var(--horario-accent); color: edu.$blanco; }
+    &[aria-selected="true"]:hover { background: var(--horario-hover, #1a4585); }
+  }
+  .horario-a-card:focus-visible { @include edu.foco; outline-offset: 3px; }
+  .horario-a-grid {
+    margin: -6px;
+    width: calc(100% + 12px);
+    thead th { padding-block: 6px; text-transform: none; }
+    tbody th { padding-inline: 0; white-space: nowrap; vertical-align: middle; }
+  }
+  .horario-a-entry { color: var(--horario-ink, #1a3f7a); }
+  [data-kind="break"] { font-style: italic; }
+  .horario-a-days {
+    h2 { font-size: 16px; margin-bottom: 6px; }
+    li { color: var(--horario-ink, #1a3f7a); font-size: 14px; }
+    li b { display: block; margin-bottom: 3px; }
+  }
+}
+@include edu.hasta(520px) {
+  .horario-a-sample { width: calc(100% - 32px); }
+  .horario-a-sample .horario-a-segment { width: 100%; }
+}
+
+// HorarioA · indicador de la ruta actual, limitado a su enlace en la cabecera.
+.day-bar .nav a.on[href="#horario"] {
+  position: relative;
+  color: edu.$lms;
+  border-bottom-color: transparent;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 10px 0;
+    height: 3px;
+    background: currentColor;
+    border-radius: 3px 3px 0 0;
+  }
+}
+
+.horario-a-week-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+
+  :is(input, button) {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 6px 12px;
+    color: edu.$pizarra;
+    background: edu.$blanco;
+    border: 1px solid edu.$linea;
+    border-radius: edu.$radio-campo;
+    font: inherit;
+  }
+
+  input:focus-visible { @include edu.foco; }
+  button:hover { background: edu.$hielo; }
+}
+
+#ha-week-label:focus-visible { @include edu.foco; }

@@ -1,0 +1,59 @@
+@use "tokens" as t;
+.educat-login .without-badges .educat-demo-row { grid-template-columns: minmax(0,1fr) auto; }
+.ds-page {
+  min-height:100vh; background:t.$hielo; color:t.$pizarra; font:16px/1.45 t.$familia-campus,system-ui,sans-serif;
+  overflow-wrap:anywhere;
+  * { box-sizing:border-box; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px max(16px,calc((100% - 1024px)/2)); background:white; border-bottom:1px solid t.$linea; }
+  header div { display:flex; align-items:center; gap:16px; }
+  header b { font-size:24px; letter-spacing:-.03em; }
+  header span { border-left:1px solid t.$linea; padding-left:16px; color:t.$gris; }
+  main { width:min(820px,94%); margin:auto; padding:36px 0; }
+  form { max-width:none; width:100%; margin:24px 0 0; display:block; }
+  h1,h2,p { margin:0; }
+  h1 { font-size:34px; letter-spacing:-.03em; margin-bottom:6px; }
+  h2 { font-size:20px; margin:24px 0 10px; }
+  p,.ds-row span span { color:t.$gris; }
+  aside { margin-top:18px; padding:16px; border-radius:t.$radio-tarjeta; color:t.$academico; background:#e9f1fc; }
+  section { border:1px solid t.$linea; border-radius:t.$radio-tarjeta; background:white; padding-inline:24px; }
+  .ds-row { display:flex; align-items:center; justify-content:space-between; padding:18px 0; gap:24px; margin:0; font-size:16px; cursor:pointer; }
+  .ds-row + .ds-row { border-top:1px solid t.$linea; }
+  .ds-row strong { display:block; margin-bottom:3px; }
+  .ds-row span span { font-size:14px; font-weight:400; }
+  .ds-control { display:flex; align-items:center; gap:12px; flex:none; }
+  .ds-muted { color:t.$gris; cursor:default; }
+  input[role=switch] {
+    appearance:none; display:block; position:relative; margin:0; padding:0; border:0; background:transparent;
+    width:52px; height:t.$alto-tactil; cursor:pointer; border-radius:t.$radio-pastilla; box-shadow:none;
+    &::before,&::after { content:''; position:absolute; border-radius:t.$radio-pastilla; }
+    &::before { inset:8px 0; background:t.$gris; }
+    &::after { top:11px; left:3px; width:22px; height:22px; background:white; }
+    &:checked::before { background:t.$familias; }
+    &:checked::after { left:27px; }
+    &:disabled { cursor:default; opacity:.72; }
+    &:enabled:hover::before { filter:brightness(1.15); }
+  }
+  .ds-muted input[role=switch] { &::before { background:t.$gris; } &::after { left:3px; } }
+  .ds-actions { margin-top:18px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .ds-actions p { flex:1 1 200px; font-size:15px; }
+  button { font:700 15px t.$familia-campus,system-ui,sans-serif; min-height:t.$alto-tactil; padding:0 20px; border-radius:t.$radio-pastilla; border:1px solid transparent; background:t.$pizarra; color:white; cursor:pointer; }
+  button:hover { background:#3a4e70; }
+  button:active { background:#0b111c; }
+  .ds-alt { background:white; color:t.$pizarra; border-color:t.$borde-campo; }
+  .ds-alt:hover { background:#edf2fa; }
+  .ds-alt:active { background:t.$linea; }
+  button:disabled { background:t.$linea; color:t.$gris; cursor:default; border-color:t.$linea; }
+  .ds-back { display:inline-block; color:t.$academico; min-height:t.$alto-tactil; }
+  :is(a,button,input[role=switch]):focus-visible { @include t.foco; outline-offset:3px; }
+  @include t.hasta(600px) {
+    header div { display:block; }
+    header span { display:block; padding:0; border:0; font-size:13px; }
+    h1 { font-size:28px; }
+    main { padding:20px 0; }
+    section { padding-inline:14px; }
+    .ds-row { align-items:flex-start; gap:10px; }
+    .ds-control { flex-direction:column-reverse; gap:0; }
+    .ds-actions > * { width:100%; }
+    button { padding:0 12px; }
+  }
+}

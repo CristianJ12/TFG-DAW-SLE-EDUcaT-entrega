@@ -1,0 +1,89 @@
+@use "tokens" as t;
+
+.loader-b {
+  box-sizing: border-box;
+  font-family: t.$familia-campus, system-ui, sans-serif;
+  color: t.$pizarra;
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  .ld { display: block; flex: none; }
+  .ld path, .ld .t { transform-box: view-box; transform-origin: 64px 64px; }
+  .ld path { animation: lb-abrirB 2.8s cubic-bezier(.4, 0, .2, 1) infinite both; }
+  .ld .p2 { animation-delay: .18s; }
+  .ld .p3 { animation-delay: .36s; }
+  .ld .p4 { animation-delay: .54s; }
+  .ld .t { animation: lb-tB 2.8s ease-out infinite; }
+
+  .cargando { margin: 0; font-weight: 700; animation: lb-txt 1.6s ease-in-out infinite; }
+  .sub { margin: 0; font-size: 14px; color: t.$gris; }
+
+  /* 1. Pantalla completa o velo sobre contenedor */
+  &.loader-b-screen {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px; padding: 32px 20px; text-align: center;
+    background: t.$blanco; border: 1px solid t.$linea; border-radius: 24px; min-height: 260px;
+    .cargando { font-size: 17px; color: t.$pizarra; }
+  }
+  &.loader-b-velo {
+    position: fixed; inset: 0; z-index: 900;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 22px; padding: 24px; text-align: center;
+    background: t.$blanco; animation: lb-fondo .25s ease-out both;
+    .cargando { font-size: 20px; color: t.$pizarra; }
+  }
+
+  /* 2. Dentro de una tarjeta */
+  &.loader-b-card {
+    display: flex; align-items: center; justify-content: center; gap: 14px;
+    padding: 20px 16px; min-height: 120px; width: 100%;
+    background: t.$hielo; border-radius: t.$radio-tarjeta;
+    .cargando { font-size: 15px; color: t.$gris; }
+  }
+
+  /* 3. Dentro de un botón */
+  &.loader-b-inline {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    color: inherit;
+  }
+  .ld-badge {
+    width: 30px; height: 30px; border-radius: 50%; background: t.$blanco;
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+  }
+
+  @include t.hasta(600px) {
+    &.loader-b-screen .ld-screen { width: 112px; height: 112px; }
+    &.loader-b-velo .ld-velo { width: 132px; height: 132px; }
+    &.loader-b-card { flex-direction: column; gap: 10px; text-align: center; }
+  }
+}
+
+@keyframes lb-abrirB {
+  0% { transform: rotate(-200deg) scale(.4); opacity: 0; }
+  28%, 72% { transform: none; opacity: 1; }
+  90%, 100% { transform: scale(.85); opacity: 0; }
+}
+@keyframes lb-tB {
+  0%, 40% { transform: scale(0); }
+  52%, 74% { transform: none; }
+  90%, 100% { transform: scale(0); }
+}
+@keyframes lb-txt {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+@keyframes lb-fondo {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-b .ld path,
+  .loader-b .ld .t,
+  .loader-b .cargando,
+  .loader-b.loader-b-velo {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

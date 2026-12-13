@@ -1,0 +1,13 @@
+{
+  "notice": "Ejemplo simulado y precalculado",
+  "context": {
+    "curso": "Nivel ficticio Bruma",
+    "materia": "Taller ficticio de sombras",
+    "centro": "Centro ficticio Luciérnaga de Papel",
+    "grupo": "Grupo ficticio Prisma"
+  },
+  "rule": {
+    "version": "SOMBRAS-1",
+    "min_sessions": 2
+  }
+}

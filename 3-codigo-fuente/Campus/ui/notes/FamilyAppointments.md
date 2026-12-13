@@ -1,0 +1,11 @@
+# Synthetic connected appointments
+
+This demo uses the synthetic Tutor (`u-tutor`) and two synthetic families in 3A. The server requires `educat.synthetic-appointments=true` (off by default) and a demo-authenticated session. The second account (`fam_tutorias_2`) is offered only with both `educat.development-login` and `educat.synthetic-appointments` enabled; it uses the existing temporary demo login, not a stored user. Its session can only load the static shell, request CSRF, read its appointment bootstrap, use the four appointment commands, or log out. It has no access to attendance, contacts, messages, student data, or notifications. If only synthetic appointments are disabled, the existing demo session can still use the logout POST with a valid CSRF token; its other routes remain closed.
+
+For that account, the client only offers Home and Appointments. Profile, Attendance, and Notifications routes return to Home. The client still refreshes bootstrap, but does not fetch the inbox or open the notification stream. The server remains the access-control authority.
+
+Only the Tutor receives `appointmentFamilyTargets` and may send `familyId` when requesting an appointment. The Tutor's connected list displays the projected synthetic family label beside the origin when present; family views keep the generic origin. Each family sees its own appointments and the shared available slots, but never the other family's booking. Concurrent requests for one slot produce one successful booking; the losing request gets `409 slot_taken`.
+
+Either party can request a fixed demo slot. The other party can confirm it or counterpropose an available slot. A counterproposal releases the original slot, holds the new one, and gives the requester 48 hours from the counterproposal to accept. At the deadline the held slot becomes available. A confirmed booking offers an optional `.ics` download with a generic title and the displayed local time; there is no calendar service, automatic import, notification, or transmission. Do not enter real information.
+
+The connected commands use the existing `/api/commands/{action}` endpoint and `X-Command-Id`. The legacy action names `family-tutor-confirm` and `family-tutor-propose` now mean confirmation or counterproposal by the other party, regardless of origin, in the synthetic demo.

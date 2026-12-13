@@ -1,0 +1,19 @@
+{
+  "notice": "Ejemplo simulado y precalculado",
+  "muestra-positiva.pdf": {
+    "size": 1118,
+    "sha256": "9d23b5d8a9e15c264a2fb382e56aed26bc8c53e831ab4b20c0871193a69a54a9"
+  },
+  "resultado.json": {
+    "size": 1205,
+    "sha256": "fc8367994c6bf200aa412602af28f7f6146bbddcfff6ba19fcd9ba4fd7239f7c"
+  },
+  "config-demo.json": {
+    "size": 310,
+    "sha256": "318c9f850cd989c80adaac247ce19c90689d21acce73ec799c1f21b446ebb3c2"
+  },
+  "informe-ejemplo.pdf": {
+    "size": 1373,
+    "sha256": "6199d9af48846b1272b7d58f6aae165286376cb6d3a70a03ac12f27e7cade732"
+  }
+}

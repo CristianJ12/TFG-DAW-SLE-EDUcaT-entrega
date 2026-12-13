@@ -1,0 +1,47 @@
+<div class="pag"><main class="main"><div class="cab"><div><p class="miga"><a href="#home" data-during="back">Mi día</a><span aria-hidden="true">›</span><span>Clase</span></p>
+<h1 id="class-continuity-title" tabindex="-1">{{ heading }}<span class="badge b-info">En curso</span></h1>
+<p class="meta">{{ meta }}</p></div>
+<ol class="pasos" aria-label="Pasos de la clase"><li class="paso hecho"><span class="num">1</span>Pasar lista</li><li class="paso act" aria-current="step"><span class="num">2</span>Durante la clase</li><li class="paso sig"><span class="num">3</span>Terminar clase</li></ol></div>
+<div class="dos">
+<section class="card" aria-labelledby="qt-t">
+<div class="lhead"><div><h2 id="qt-t" class="t">Qué toca hoy</h2><p class="ayuda">{{ previous }}</p></div><p class="contador" role="status"><b>{{ nHechos }}</b>de {{ total }} hechos</p></div>
+<ul class="conts">
+<template data-list="conts" data-item="c"><li class="ct"><span class="nl">{{ c.n }}</span><div><p class="tt">{{ c.titulo }}</p><p class="sub">{{ c.sub }}</p>
+<template data-if="removable"><button type="button" class="enl" data-during="remove" aria-label="Quitar {{ c.titulo }}">Quitar</button></template></div><span class="est" role="group" aria-label="{{ c.aria }}" data-position="{{ c.n }}"><button type="button" class="e eH {{ c.hCls }}" aria-pressed="{{ c.hOn }}" data-during="c.setH">Hecho</button><button type="button" class="e eM {{ c.mCls }}" aria-pressed="{{ c.mOn }}" data-during="c.setM">A medias</button><button type="button" class="e eN {{ c.nCls }}" aria-pressed="{{ c.nOn }}" data-during="c.setN">No dado</button></span></li></template></ul>
+
+<template data-if="manual"><div class="entre manual">
+<label class="lab">Contenido de la clase<input class="campo" data-during="entry" id="lesson-title" value="{{ entry }}" maxlength="120"></label>
+<button type="button" class="sec sm" data-during="add">Añadir contenido</button></div></template>
+</section>
+<div class="col">
+<section class="card" aria-labelledby="as-t"><div class="entre"><h2 id="as-t">Asistencia</h2><a aria-disabled="true">Corregir la lista</a></div>
+<div class="rec"><span class="badge q-P">{{ present }}</span><span class="badge q-F">{{ absent }}</span><span class="badge q-R">{{ late }}</span><template data-if="exit"><span class="badge q-S">{{ exit }}</span></template></div>
+<p class="ayuda">{{ attendance }}</p></section></div></div>
+
+<section class="card i-panel " aria-labelledby="an-t"><div class="i-cab an-cab"><h2 id="an-t"><button type="button" class="an-tog" aria-expanded="{{ anOpen }}" data-during="togAn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>Anotaciones</button></h2><p class="eye">Privado · solo tú</p></div>
+<template data-if="anCerrado"><p class="ayuda an-ayuda">Opcional. Ábrelo si quieres añadir una incidencia o un imprevisto de clase.</p></template>
+<template data-if="anOpen">
+<div class="i-tabs" role="tablist"><button type="button" role="tab" class="i-tab {{ tabObsCls }}" aria-selected="{{ esObs }}" data-during="irObs" disabled aria-disabled="true">Observación</button><button type="button" role="tab" class="i-tab {{ tabIncCls }}" aria-selected="{{ esInc }}" data-during="irInc">Incidencia</button></div>
+<template data-if="esInc"><div class="i-dos"><div class="i-col"><h3>Qué ha pasado</h3><div class="i-blo"><label class="i-lab" for="inc-cat">Categoría</label><select id="inc-cat" class="campo" value="{{ catVal }}" data-during="onCat"><option value="">Elige una categoría…</option></select></div><div class="i-blo"><label class="i-lab" for="inc-tipo">Tipo de incidencia</label>
+<select id="inc-tipo" class="campo" value="{{ tipoVal }}" data-during="onTipo"><option value="">Elige un tipo…</option></select></div>
+<template data-if="noClaseSolo"><div class="i-blo"><p class="i-lab">Gravedad<span>se propone según el tipo; puedes cambiarla</span></p><div class="i-grav" role="group" aria-label="Gravedad">
+<template data-list="gravs" data-item="g"><button type="button" class="i-gv {{ g.cls }}" aria-pressed="{{ g.on }}" data-during="g.set"><i></i>{{ g.t }}</button></template></div></div></template><div class="i-blo"><p class="i-lab">Descripción<span>opcional</span></p><textarea class="campo" placeholder="Lo ocurrido…" value="{{ desc }}" maxlength="500" data-during="onDesc"></textarea></div>
+
+<template data-if="noClaseSolo"><div class="i-blo"><p class="i-lab">Medidas adoptadas<span>opcional</span></p><textarea class="campo" placeholder="Actuaciones…" value="{{ med }}" data-during="onMed" aria-label="Medidas adoptadas" disabled></textarea></div></template></div><div class="i-col"><h3>A quién afecta</h3>
+<template data-if="noClaseSolo"><div class="i-blo"><p class="i-lab">Alumnado implicado<span>{{ nSelTxt }}
+<template data-if="siClaseSolo"> · no hace falta en un imprevisto de clase</template></span></p><input class="campo" type="search" placeholder="Buscar alumno…" aria-label="Buscar alumno" value="{{ q }}" data-during="onQ">
+<template data-if="haySel"><div class="i-sels">
+<template data-list="sels" data-item="s"><span class="i-sel">{{ s.n }}<button type="button" aria-label="{{ s.aria }}" data-during="s.quitar">×</button></span></template></div></template><div class="i-als">
+<template data-list="alumnos" data-item="a"><button type="button" role="checkbox" aria-checked="{{ a.on }}" class="i-al {{ a.cls }}" data-during="a.tog"><span class="i-cj" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>{{ a.n }}</button></template></div>
+<template data-if="sinResultados"><p class="ayuda">Nadie con ese nombre en {{ group }}.</p></template></div></template><div class="i-pie"><button type="button" class="sec" data-during="cancelar">Cancelar</button>
+<template data-if="puede"><button type="button" class="pri i-gr" data-during="anadir">+ Añadir incidencia</button></template>
+<template data-if="noPuede"><button type="button" class="off i-gr" disabled="" aria-disabled="true">+ Añadir incidencia</button></template></div>
+<template data-if="noPuede"><p class="ayuda">{{ faltaTxt }}</p></template></div></div><div class="i-blo i-sep"><div class="i-cab"><h3>Incidencias de la sesión</h3><p class="i-cnt"><b><span class="i-dot dL"></span>{{ nL }}</b><b><span class="i-dot dM"></span>{{ nM }}</b><b><span class="i-dot dG"></span>{{ nG }}</b></p></div>
+
+<template data-if="sinLista"><p class="i-vacio">No hay incidencias registradas.</p></template>
+
+<template data-if="hayLista"><ul>
+<template data-list="lista" data-item="i"><li class="i-inc"><span class="i-dot {{ i.dot }}"></span><div><p class="i-t1">{{ i.titulo }}
+</p><p class="i-t2">{{ i.sub }}</p></div><button type="button" class="enl" aria-label="{{ i.aria }}" data-during="i.quitar">Quitar</button></li></template></ul></template>
+<p class="ayuda">Guardado privado · no se publica</p></div></template></template></section>
+<section class="card fin" aria-label="Terminar clase"><p class="ayuda">Cuando acabes, cierra la clase con un resumen breve de lo trabajado y lo pendiente.</p><a class="pri" href="#home" data-during="terminar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><rect x="9" y="9" width="6" height="6" rx="1"></rect></svg>Terminar clase</a></section></main></div>

@@ -1,0 +1,39 @@
+{
+  "notice": "Ejemplo simulado y precalculado",
+  "schema": "pd-lab-1",
+  "pdf_sha256": "9d23b5d8a9e15c264a2fb382e56aed26bc8c53e831ab4b20c0871193a69a54a9",
+  "context": {
+    "curso": "Nivel ficticio Bruma",
+    "materia": "Taller ficticio de sombras",
+    "centro": "Centro ficticio Luciérnaga de Papel",
+    "grupo": "Grupo ficticio Prisma"
+  },
+  "rule_version": "SOMBRAS-1",
+  "min_sessions": 2,
+  "findings": [
+    {
+      "unit": "Siluetas móviles",
+      "status": "pasa",
+      "rule": "Indicar dos encuentros como mínimo",
+      "page": 1,
+      "evidence": "Dos encuentros: trazar una silueta y mover la luz.",
+      "guidance": "Conservar el reparto de los encuentros."
+    },
+    {
+      "unit": "Teatro de recortes",
+      "status": "ajuste",
+      "rule": "Indicar dos encuentros como mínimo",
+      "page": 1,
+      "evidence": "Un encuentro: montar el escenario de papel.",
+      "guidance": "Reservar otro encuentro para ensayar."
+    },
+    {
+      "unit": "Sombras cruzadas",
+      "status": "no_verificable",
+      "rule": "Indicar dos encuentros como mínimo",
+      "page": 1,
+      "evidence": null,
+      "guidance": "Anotar cuántos encuentros están previstos."
+    }
+  ]
+}

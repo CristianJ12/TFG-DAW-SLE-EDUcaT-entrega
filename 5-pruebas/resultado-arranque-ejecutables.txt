@@ -1,0 +1,21 @@
+Arranque de los ejecutables de 3-codigo-fuente/ejecutables (opción B de la guía de instalación)
+Fecha: 13/12/2026 · Java 21 · PostgreSQL 16 · equipo de pruebas aislado, sin tocar la instancia de demostración
+
+1) Sobre dos bases vacías
+   notifications-1.0.0.jar ............ /health 200
+   educat-review-1.0.0.jar ............ /health 200 · portada 200 · /api/auth/demo activo con 9 cuentas
+   Base principal tras arrancar ....... 12 migraciones aplicadas · 50 tablas · 0 alumnos · 0 docentes
+   Conclusión: arranca y crea el esquema completo; no carga datos académicos de ejemplo.
+
+2) Sobre una base cargada antes con 01-esquema.sql y 02-datos-iniciales.sql
+   Carga de 01-esquema.sql ............ correcta (código de salida 0)
+   Carga de 02-datos-iniciales.sql .... correcta (código de salida 0)
+   notifications-1.0.0.jar ............ /health 200
+   educat-review-1.0.0.jar ............ /health 200 · portada 200 (1.676.139 bytes)
+   Flyway ............................. "Successfully validated 12 migrations" · "Schema is up to date. No migration necessary."
+   Base principal tras arrancar ....... 422 alumnos · 8 cuentas · 12 migraciones
+   Entrada con el botón Demo (navegador automatizado, 1366x860):
+     prof_tutor ....................... correcta · Inicio con «Tu tutoría · 3A»
+     prof_director .................... correcta · Inicio con «Personal del centro»
+     fam_normal ....................... correcta · Inicio de familia
+   Conclusión: los scripts SQL de la entrega y los ejecutables son compatibles entre sí.

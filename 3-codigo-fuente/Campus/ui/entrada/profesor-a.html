@@ -1,0 +1,49 @@
+<div class="pag">
+<header class="top topbar"><a class="marca" href="#home"><svg role="img" aria-label="EDUcaT" width="36" height="36" viewBox="0 0 128 128"><defs><mask id="cm" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128"><rect width="128" height="128" fill="#FFFFFF"/><rect x="24" y="42" width="80" height="22" rx="1.5" fill="#000000"/><rect x="53" y="42" width="22" height="88" fill="#000000"/></mask></defs><g mask="url(#cm)"><path fill="#2456A6" d="M 0,0 H 36 A 28,28 0 0 1 64,28 V 64 H 28 A 28,28 0 0 1 0,36 Z"/><path fill="#6740A6" d="M 128,0 H 92 A 28,28 0 0 0 64,28 V 64 H 100 A 28,28 0 0 0 128,36 Z"/><path fill="#276C50" d="M 0,128 V 92 A 28,28 0 0 1 28,64 H 64 V 100 A 28,28 0 0 1 36,128 Z"/><path fill="#94501D" d="M 128,128 V 92 A 28,28 0 0 0 100,64 H 64 V 100 A 28,28 0 0 0 92,128 Z"/></g></svg>EDUcaT</a>
+<nav class="nav" aria-label="Principal"><a class="on" href="#home" aria-current="page">Mi día</a><template data-if="puedeHorario"><a href="#horario">Horario</a></template><template data-if="puedeFichaje"><a href="#fichaje">Fichaje</a></template><template data-if="puedeEspacio"><a href="#espacio">Espacio personal</a></template><template data-if="puedeIncidencias"><a href="#mis-incidencias">Mis incidencias</a></template><template data-if="puedePD"><a href="#pd-v1">Programación</a></template></nav>
+<div class="user">
+<template data-if="puedeMensajes"><a class="campana" href="#messages" aria-label="Mensajes" aria-expanded="false" data-mail="toggleMsg"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg></a></template>
+<template data-if="puedeAvisos"><a class="campana" href="#notifications" aria-label="Avisos"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg></a></template>
+<a class="yo" href="#profile" title="Mi perfil"><span class="av" aria-hidden="true">{{ iniciales }}</span><span><b>{{ nombre }}</b><br><span class="eye">Profesor</span></span></a>
+<button class="salir" type="button" data-action="logout"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H6a2 2 0 00-2 2v12a2 2 0 002 2h4M15 8l4 4-4 4M19 12H9"/></svg>Salir</button></div>
+</header>
+<template data-if="hayOfertas"><div class="urg-lista"><template data-list="ofertasPendientes" data-item="oferta"><div class="urg" role="alert"><section class="banner bn-aviso" aria-label="Sustitución"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17V11a6 6 0 1112 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg></span>
+<div><p class="eye coverage-source">Jefatura de Estudios · Sustitución</p><h2>¿Cubres {{ oferta.subject }} · {{ oferta.group }} a las {{ oferta.start }}?</h2><p class="coverage-detail">{{ oferta.detalle }}</p><p class="eye coverage-outcome">Si aceptas, tu horario cambia al momento.</p></div>
+<div class="bt"><button type="button" class="pri sm" data-profesor-action="aceptar" data-offer-id="{{ oferta.id }}">Aceptar</button><button type="button" class="sec sm" data-profesor-action="rechazar" data-offer-id="{{ oferta.id }}">Rechazar</button></div></section></div></template></div></template>
+
+<div class="main">
+<div class="day-heading"><div><p class="eye">{{ fecha }} · <time>{{ hora }}</time></p><h1 class="day-greeting">{{ saludo }}</h1>
+<template data-if="frase"><p class="frase">«{{ frase }}»</p></template></div><div class="cifras" aria-label="Resumen de tus clases de hoy"><span><b>{{ nCerradas }}</b>cerradas</span><span><b>{{ nSinCerrar }}</b>sin cerrar</span><span><b>{{ nPorDar }}</b>por dar</span></div></div>
+
+<div class="cols">
+<section aria-labelledby="jor-t"><div class="schedule-heading"><h2 id="jor-t">Tu jornada de hoy</h2><div data-profesor-schedule-controls></div></div><template data-if="horarioVacio"><p class="eye">No hay sesiones asignadas para hoy.</p></template>
+<template data-list="slots" data-item="s"><div class="fila {{ s.cls }}" data-home-session="{{ s.id }}" data-group="{{ s.group }}" data-date="{{ s.date }}"><div class="fh">{{ s.hora }}</div><div class="fp"><span class="punto" aria-hidden="true"></span><span class="hilo" aria-hidden="true"></span></div>
+<div class="fc"><div><b>{{ s.titulo }}</b><div class="eye">{{ s.lugar }}</div></div><div class="tags"><template data-if="s.sustitucion"><span class="badge b-aviso">Sustitución</span></template><span class="badge {{ s.etqCls }}">{{ s.etq }}</span></div></div></div></template>
+</section>
+<aside class="lado">
+<section class="card" aria-label="Fichaje">
+<template data-if="noFichado"><h2>Empezar el día</h2><p class="clock-description">Registra tu entrada. La hora la pone el sistema: <b>{{ hora }}</b>.</p><button type="button" class="pri" data-profesor-action="fichar"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Fichar entrada</button><p class="eye">Fichar no abre ninguna clase.</p></template>
+<template data-if="fichajeNoDisponible"><h2>Fichaje</h2><p class="clock-description">El fichaje no está disponible en esta sesión.</p></template>
+<template data-if="jornadaFinalizada"><h2 class="clock-active-heading">Jornada finalizada</h2><p class="clock-description">Salida registrada a las <b>{{ horaSalida }}</b>.</p><template data-if="puedeFichaje"><a class="schedule-empty enl" href="#fichaje">Ver mi fichaje</a></template></template>
+<template data-if="fichado"><h2 class="clock-active-heading"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>Jornada iniciada</h2><p class="clock-description">Entrada registrada a las <b>{{ horaEntrada }}</b>.</p><template data-if="puedeFichaje"><a class="schedule-empty enl" href="#fichaje">Ver mi fichaje</a></template><button type="button" class="sec" data-day="open">Terminar el día</button></template>
+</section>
+<section class="sigc" aria-labelledby="sig-t">
+<template data-if="hayClase"><span class="eye">{{ claseSobre }}</span><h2 id="sig-t">{{ claseTitulo }}</h2><p>{{ claseDetalle }}</p></template>
+<template data-if="puedeEmpezar"><p class="eye">Primer paso: pasar lista.</p><button type="button" class="blanco" data-profesor-action="empezar" data-session-id="{{ inicioId }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg>Empezar clase</button></template>
+<template data-if="noPuedeEmpezar"><p class="eye">{{ claseNota }}</p><span class="off" aria-disabled="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></svg>Empezar clase</span></template>
+<template data-if="noHayClase"><span class="eye">Clases de hoy</span><h2 id="sig-t">No quedan clases hoy</h2><template data-if="puedeTerminar"><p>Cuando acabes, termina el día: ahí se ficha la salida.</p></template></template>
+</section>
+</aside>
+</div>
+<div class="dos"><section class="card" aria-labelledby="pen-t"><h2 id="pen-t">Clases sin cerrar</h2>
+<template data-list="pendientes" data-item="p"><div class="pl"><span><b>{{ p.hora }}</b> · {{ p.titulo }} · {{ p.grupo }}</span><button type="button" class="sec sm" data-profesor-action="completar" data-session-id="{{ p.id }}">Completar</button></div></template>
+<template data-if="sinPend"><p>No hay sesiones abiertas para retomar.</p></template>
+</section><template data-if="muestraProgreso"><section class="card" aria-labelledby="pro-t">
+<h2 id="pro-t" class="progress-heading">Progreso de la programación<template data-if="insigniaProgreso"><span class="demo-tag" aria-label="Demo">D</span></template></h2>
+<p class="eye">Matemáticas · 4.º B · 1.er trimestre (septiembre–diciembre) · Datos de ejemplo</p>
+<div class="barra"><label for="prog-prev">Previsto</label><progress id="prog-prev" max="100" value="62"></progress><b>62 %</b></div>
+<div class="barra"><label for="prog-real">Real</label><progress id="prog-real" max="100" value="55"></progress><b>55 %</b></div>
+<div class="progress-foot"><p>Vas 7 puntos por detrás de lo previsto.</p><a class="enl" href="#pd-v1">Ver programación</a></div>
+</section></template>
+</div>
+</div></div>

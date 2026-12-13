@@ -1,0 +1,39 @@
+SLE EDUcaT · V53 (6c66a52235ed) · Permisos, sesiones y aislamiento entre cuentas
+Comprobación HTTP independiente sobre una copia aislada del mismo binario, con PostgreSQL desechable. 13/12/2026.
+
+ 1. OK    V0 V53 con Demo activa · identidades=8
+ 2. OK    P1 Dirección demo abre Personal · status=200
+ 3. OK    P2 alta de docente nominal (sin vínculo académico) · status=200 id=staff-97396a0d-79d0-40b6-8db5-c525ea569e0c
+ 4. OK    P3 prof_normal demo no abre Personal · status=403
+ 5. OK    P3 prof_jefatura demo no abre Personal · status=403
+ 6. OK    P3 fam_normal demo no abre Personal · status=403
+ 7. OK    P3 alu_normal demo no abre Personal · status=403
+ 8. OK    P3 admin demo no abre Personal · status=403
+ 9. OK    P4 Dirección nominal entra pero no abre Personal · login=200 personal=403
+10. OK    P5 docente nominal no abre Personal · status=403
+11. OK    W1 docente demo: /api/teacher-schedule/week denegada (no nominal) · status=403
+12. OK    W2 docente demo recibe demoWeek en bootstrap (muestra de lectura) · status=200 slots=25
+13. OK    W3 prof_director: demoWeek ausente y semana nominal denegada · demoWeek=False week=403
+14. OK    W3 prof_tutor: demoWeek ausente y semana nominal denegada · demoWeek=False week=403
+15. OK    W3 fam_normal: demoWeek ausente y semana nominal denegada · demoWeek=False week=403
+16. OK    W3 alu_normal: demoWeek presente y semana nominal denegada · demoWeek=True week=403
+17. OK    W3 alu_acneae: demoWeek ausente y semana nominal denegada · demoWeek=False week=403
+18. OK    W4 docente nominal SIN vínculo: semana · status=200 slots=[] → 200 con lista vacía, no 403
+19. OK    W5 semana nominal con sin monday → 400 · status=400
+20. OK    W5 semana nominal con miércoles → 400 · status=400
+21. OK    W5 semana nominal con parámetro extra → 400 · status=400
+22. OK    W5 semana nominal con formato → 400 · status=400
+23. OK    W5 semana nominal con duplicado → 400 · status=400
+24. OK    W6 docente nominal no recibe demoWeek · status=200
+25. OK    W7 Dirección nominal: semana denegada (solo teacher/tutor) · status=403
+26. OK    W8 anónimo: semana denegada · status=401
+27. OK    L1 nominal con contraseña demo no entra · login=401 boot=401
+28. OK    L2 alias demo con contraseña incorrecta no entra · login=401 boot=401
+29. OK    L3 identidad demo por su id interno u-teacher con admin no entra · login=401 boot=401
+30. OK    I1 el id de sesión cambia al autenticarse (fijación) · antes=YTgwN2… despues=ZGI4Y2…
+31. OK    I2 logout invalida y bootstrap 401 · logout=204 boot=401 rol_previo=teacher
+32. OK    I3 tras cerrar, nueva identidad con su rol · rol=director
+33. OK    I4 segundo login sin cerrar: identidad sustituida y sesión renovada · rol=family cookie_cambia=True
+34. OK    I5 la familia resultante no hereda permisos docentes · week=403 personal=403
+
+TOTAL · 34 de 34 controles correctos

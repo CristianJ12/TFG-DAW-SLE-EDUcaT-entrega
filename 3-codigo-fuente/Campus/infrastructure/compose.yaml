@@ -1,0 +1,85 @@
+services:
+  core-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${EDUCAT_CORE_DB_NAME:-educat_core}
+      POSTGRES_USER: ${CORE_DB_USERNAME:?set CORE_DB_USERNAME in the private Compose env file}
+      POSTGRES_PASSWORD: ${CORE_DB_PASSWORD:?set CORE_DB_PASSWORD in the private Compose env file}
+    volumes:
+      - core-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  notifications-db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${NOTIFICATIONS_DB_NAME:?set NOTIFICATIONS_DB_NAME in the private Compose env file}
+      POSTGRES_USER: ${NOTIFICATIONS_DB_USERNAME:?set NOTIFICATIONS_DB_USERNAME in the private Compose env file}
+      POSTGRES_PASSWORD: ${NOTIFICATIONS_DB_PASSWORD:?set NOTIFICATIONS_DB_PASSWORD in the private Compose env file}
+    volumes:
+      - notifications-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    restart: unless-stopped
+
+  notifications:
+    build:
+      context: ../services/notifications
+    environment:
+      DB_URL: jdbc:postgresql://notifications-db:5432/${NOTIFICATIONS_DB_NAME}
+      DB_USERNAME: ${NOTIFICATIONS_DB_USERNAME}
+      DB_PASSWORD: ${NOTIFICATIONS_DB_PASSWORD}
+      SERVICE_TOKEN: ${SERVICE_TOKEN}
+    depends_on:
+      notifications-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/health"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ../backend
+    environment:
+      DB_URL: jdbc:postgresql://core-db:5432/${EDUCAT_CORE_DB_NAME:-educat_core}
+      DB_USERNAME: ${CORE_DB_USERNAME}
+      DB_PASSWORD: ${CORE_DB_PASSWORD}
+      SERVICE_TOKEN: ${SERVICE_TOKEN}
+      # Demo requires explicit opt-in and a dedicated educat_demo_<suffix> core database.
+      EDUCAT_DEVELOPMENT_LOGIN: ${EDUCAT_DEVELOPMENT_LOGIN:-false}
+      EDUCAT_SYNTHETIC_CALENDAR: ${EDUCAT_SYNTHETIC_CALENDAR:-false}
+      EDUCAT_TEACHER_CLOCK_DEMO: ${EDUCAT_TEACHER_CLOCK_DEMO:-false}
+      EDUCAT_ACADEMIC_DEMO_ENABLED: ${EDUCAT_ACADEMIC_DEMO_ENABLED:-false}
+      EDUCAT_PD_V1_DEMO: ${EDUCAT_PD_V1_DEMO:-false}
+      NOTIFICATIONS_URL: http://notifications:8081
+    volumes:
+      - ../ui/dist:/app/static:ro
+    ports:
+      - "127.0.0.1:${EDUCAT_BACKEND_BIND_PORT:-8080}:8080"
+    depends_on:
+      core-db:
+        condition: service_healthy
+      notifications:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/health"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+      start_period: 45s
+    restart: unless-stopped
+
+volumes:
+  core-data:
+  notifications-data:
